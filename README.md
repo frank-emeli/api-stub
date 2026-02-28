@@ -4,7 +4,9 @@ This is a minimal Flask service that mocks REST endpoints.
 
 ## Running locally
 ### Set up stubs
-Ensure that you have a `stubs.json` file. This defines how responses are handled. You can simply copy the `stubs.example.json` and rename it to `stubs.json`.
+Ensure that you have JSON stubs inside the `stubs` directory. You can simply make a copy of the `stubs/_example.json` file and edit where needed. 
+You can have any number of stubs files inside the `stubs` directory, however, they must all have the `.json` file extension and can be named anything. 
+It is important to note that stub files that begin with an underscore (_) will be ignored.
 
 ### Start the service
 #### Directly

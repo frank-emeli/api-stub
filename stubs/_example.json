@@ -1,5 +1,4 @@
-{
-  "routes": [
+[
     {
       "note": "Example api | 200",
       "request": {
@@ -24,4 +23,3 @@
       }
     }
   ]
-}

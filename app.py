@@ -5,17 +5,40 @@ from flask import Flask, request, jsonify, make_response
 
 app = Flask(__name__)
 
-# Load JSON config
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-json_path = os.path.join(BASE_DIR, "stubs.json")
+stubs_dir = os.path.join(BASE_DIR, "stubs")
 
-with open(json_path, "r") as f:
-    config = json.load(f)
+def load_all_stubs(stubs_dir):
+    merged = []
+
+    for filename in os.listdir(stubs_dir):
+        if not filename.endswith(".json"):
+            continue
+
+        if filename.startswith("_"):
+            continue
+
+        full_path = os.path.join(stubs_dir, filename)
+
+        with open(full_path, "r") as f:
+            try:
+                data = json.load(f)
+            except json.JSONDecodeError as e:
+                print(f"Error parsing {filename}: {e}")
+                continue
+
+            if isinstance(data, list):
+                merged.extend(data)
+            else:
+                print(f"Warning: {filename} does not contain a list at top level")
+
+    return merged
+
+routes = load_all_stubs(stubs_dir)
 
 def convert_path(path):
     # Convert {param} → <param> for Flask
     return path.replace("{", "<").replace("}", ">")
-
 
 def collect_debug_info():
     method = request.method
@@ -48,7 +71,7 @@ def collect_debug_info():
         "raw_body": raw,
     }
 
-for route in config.get("routes", []):
+for route in routes:
     req = route["request"]
     res = route["response"]
 

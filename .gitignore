@@ -1,2 +1,3 @@
 .idea
-stubs.json
+stubs/*
+!stubs/_example.json
