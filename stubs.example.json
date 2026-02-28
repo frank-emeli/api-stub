@@ -1,0 +1,27 @@
+{
+  "routes": [
+    {
+      "note": "Example api | 200",
+      "request": {
+        "path": "/v1/path/to/resource/{id}",
+        "method": [
+          "get",
+          "post"
+        ]
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "x-my-header": [
+            "hello"
+          ]
+        },
+        "body": {
+          "data": {
+            "key": "value"
+          }
+        }
+      }
+    }
+  ]
+}
